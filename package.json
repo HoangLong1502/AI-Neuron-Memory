@@ -1,0 +1,81 @@
+{
+  "name": "neurograph",
+  "version": "1.0.0",
+  "description": "AI Context Generator — convert any software project into a semantic knowledge graph for LLMs",
+  "keywords": [
+    "ai",
+    "context",
+    "knowledge-graph",
+    "llm",
+    "ast",
+    "cli",
+    "architecture",
+    "code-intelligence",
+    "semantic-graph"
+  ],
+  "homepage": "https://github.com/neurograph-ai/neurograph",
+  "bugs": {
+    "url": "https://github.com/neurograph-ai/neurograph/issues"
+  },
+  "license": "MIT",
+  "author": "NeuroGraph Contributors",
+  "bin": {
+    "neurograph": "./bin/neurograph.js"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/presentation/cli/main.ts",
+    "start": "node bin/neurograph.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .ts",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.26.0",
+    "@babel/traverse": "^7.26.0",
+    "@babel/types": "^7.26.0",
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "fast-glob": "^3.3.3",
+    "fuse.js": "^7.1.0",
+    "ignore": "^7.0.3",
+    "ink": "^5.2.0",
+    "ink-text-input": "^6.0.0",
+    "js-yaml": "^4.1.0",
+    "ora": "^8.2.0",
+    "p-limit": "^6.2.0",
+    "react": "^18.3.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/babel__traverse": "^7.20.6",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.18",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
