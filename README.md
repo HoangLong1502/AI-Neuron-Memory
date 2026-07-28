@@ -1,261 +1,146 @@
-<div align="center">
-
-```
- ███╗   ██╗███████╗██╗   ██╗██████╗  ██████╗  ██████╗ ██████╗  █████╗ ██████╗ ██╗  ██╗
- ████╗  ██║██╔════╝██║   ██║██╔══██╗██╔═══██╗██╔════╝ ██╔══██╗██╔══██╗██╔══██╗██║  ██║
- ██╔██╗ ██║█████╗  ██║   ██║██████╔╝██║   ██║██║  ███╗██████╔╝███████║██████╔╝███████║
- ██║╚██╗██║██╔══╝  ██║   ██║██╔══██╗██║   ██║██║   ██║██╔══██╗██╔══██║██╔═══╝ ██╔══██║
- ██║ ╚████║███████╗╚██████╔╝██║  ██║╚██████╔╝╚██████╔╝██║  ██║██║  ██║██║     ██║  ██║
- ╚═╝  ╚═══╝╚══════╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝
-```
-
 # NeuroGraph
 
-### AI Context Generator for the LLM era
-
-**Turn any codebase into a semantic knowledge graph.**  
-LLMs understand your architecture — without reading every file.
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node-%3E%3D18-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![npm](https://img.shields.io/badge/npx-neurograph-ef4444?style=for-the-badge&logo=npm&logoColor=white)](#-quick-start)
+**AI Context Generator** — biến cả repo thành knowledge graph gọn để LLM / Cursor / Copilot hiểu kiến trúc **mà không cần đọc hết source**.
 
 ```bash
 npx neurograph
 ```
 
-**Not a file explorer. A neural map of your software.**
+Sau khi chạy:
 
-[Features](#-why-neurograph) · [Quick Start](#-quick-start) · [Output](#-what-you-get) · [TUI](#-interactive-neural-graph) · [Docs](#-documentation)
+1. Sinh thư mục **`.ai-context/`** (context cho AI)
+2. Mở **bản đồ neuron 3D** trên trình duyệt (file ↔ file, nền đen / node xanh ngọc)
 
-<br/>
-
-```
-                         ★ Project
-                    ╱───────┼───────╲
-               ■ src              ■ backend
-            ╱──┼──╲            ╱──┼──╲
-         pages services     controller repository
-           ●      ◆              ▲        ▣
-              ╲    │    ╱─────────╱
-               Booking ── Payment ── Ticket
-```
-
-</div>
+> Không phải file explorer. Là bản đồ ngữ nghĩa của phần mềm.
 
 ---
 
-## The problem
+## Vấn đề & giải pháp
 
-| Today | With NeuroGraph |
-|------:|:----------------|
-| Dump 200k tokens of source into ChatGPT | Load ~10k tokens of `.ai-context/` |
-| Model guesses architecture | Model reads dependency + API + DB graphs |
-| “Where do I change booking?” | Jump to the **Booking** module node |
-| Context window burns money | **80–90%+ token reduction** on real projects |
-
-> Self-scan of this repo: **34 files → 81.7% fewer tokens**, full architectural fidelity retained.
+| Cách cũ | Với NeuroGraph |
+|--------|----------------|
+| Paste cả repo vào ChatGPT | Chỉ load `.ai-context/` |
+| Model đoán kiến trúc | Đọc graph dependency / API / module |
+| Tốn context window | Giảm token đáng kể (thường 80%+) |
 
 ---
 
-## Why NeuroGraph
+## Cài đặt & chạy nhanh
 
-<table>
-<tr>
-<td width="50%">
-
-### Semantic, not syntactic
-Every file, folder, and module gets **purpose**, **responsibilities**, **layer**, **domain**, and a &lt;100-token summary.
-
-</td>
-<td width="50%">
-
-### Graphs LLMs can traverse
-Dependency · Execution · API · Database · Business flow — edges, not walls of text.
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### Interactive neural TUI
-Fullscreen terminal UI: pan, zoom, search, collapse, inspect — your codebase as a living network.
-
-</td>
-<td width="50%">
-
-### Incremental & parallel
-AST cache + worker pool. Rescan only what changed. Built for large trees.
-
-</td>
-</tr>
-</table>
-
-**Stack detection out of the box**
-
-`React` `Next.js` `Vue` `Angular` `Node` `Express` `NestJS` `Spring Boot` `Python` `Django` `Flask` `FastAPI` `Go` `Rust` `C#` `Laravel`
-
----
-
-## Quick start
+**Yêu cầu:** Node.js ≥ 18
 
 ```bash
-# one-shot — any project
+# Trong bất kỳ project nào
 npx neurograph
 
-# or install globally
-npm i -g neurograph
-cd your-project
-neurograph
+# Chỉ sinh context, không mở UI
+npx neurograph --no-ui
+
+# Chỉ mở map 3D (dùng graph đã có)
+npx neurograph map
+
+# Kiểm tra detect stack
+npx neurograph doctor
 ```
+
+Hoặc clone repo này:
 
 ```bash
-neurograph . --no-ui              # generate .ai-context only
-neurograph doctor                 # detect project type
-neurograph export -f mermaid      # ship a diagram
-neurograph --export svg --view dependency
+git clone https://github.com/neurograph-ai/neurograph.git
+cd neurograph
+npm install
+npm run build
+node bin/neurograph.js .
 ```
-
-**That’s it.** NeuroGraph scans → parses AST → builds graphs → writes `.ai-context/` → launches the neural UI.
 
 ---
 
-## What you get
+## Lệnh thường dùng
 
-After one run, your repo contains:
+| Lệnh | Ý nghĩa |
+|------|---------|
+| `neurograph` | Scan → ghi `.ai-context/` → mở map 3D |
+| `neurograph --no-ui` | Chỉ ghi context pack |
+| `neurograph map` | Mở neuron map 3D (realtime watch mặc định) |
+| `neurograph map --no-watch` | Map tĩnh, không watch file |
+| `neurograph doctor` | Detect loại project |
+| `neurograph export -f mermaid` | Export graph |
 
-```
-.ai-context/
-├── README_AI.md            ← hand this to your LLM first
-├── overview.md             ← identity + token budget
-├── architecture.md         ← layers & entry points
-├── business_modules.md     ← Booking, Auth, Payment…
-├── file_summary.json       ← every file, semantically
-├── folder_summary.json
-├── function_index.json
-├── symbol_index.json
-├── dependency_graph.json   ← imports / calls / uses
-├── execution_graph.json    ← main → … → DB
-├── api_graph.json          ← GET /movies → …
-├── database_graph.json     ← Movie → Showtime → Seat
-├── semantic_graph.json     ← full node/edge model
-└── token_map.json          ← cross-refs, zero duplication
-```
+**Map 3D**
 
-### Example: file node
+- Node = file (nhỏ, xanh ngọc, **tĩnh** sau khi layout)
+- Dây = quan hệ thật (`A imports B`, …)
+- Scroll = zoom · Kéo = xoay · Click node = focus
+- Mặc định: http://127.0.0.1:4848/
+
+---
+
+## Output: `.ai-context/`
+
+| File | Dùng để |
+|------|---------|
+| `README_AI.md` | Hướng dẫn cho LLM — đọc trước |
+| `overview.md` | Tổng quan + ước lượng token |
+| `architecture.md` | Layer, entry points |
+| `business_modules.md` | Module nghiệp vụ |
+| `file_summary.json` | Mục đích / deps từng file |
+| `neuron_map.json` | Node + synapse file ↔ file |
+| `neuron_map_3d.html` | Bản đồ 3D (backup) |
+| `dependency_graph.json` | imports / calls |
+| `api_graph.json` | HTTP endpoints |
+| `database_graph.json` | Entity / quan hệ |
+| `execution_graph.json` | Chuỗi runtime |
+| `semantic_graph.json` | Graph đầy đủ gọn |
+| `symbol_index.json` | Class / function / hook |
+| `token_map.json` | Ước token + cross-ref |
+
+Cache incremental: `.neurograph/cache.json`
+
+---
+
+## Dùng với Cursor / VS Code
+
+### Cursor
+
+1. Chạy `npx neurograph --no-ui` trong project.
+2. Rule mẫu: `.cursor/rules/neurograph.mdc` (repo này đã có) — Agent ưu tiên `.ai-context/`.
+3. Trong chat, gắn `@.ai-context/README_AI.md`, `@overview.md`, `@neuron_map.json` khi cần.
+
+### VS Code (+ Copilot)
+
+- **Terminal → Run Task → NeuroGraph: Generate AI Context**
+- Kéo file trong `.ai-context/` vào Copilot Chat
+
+Chi tiết: [docs/IDE_INTEGRATION.md](docs/IDE_INTEGRATION.md)
+
+---
+
+## Prompt gợi ý cho AI
 
 ```text
-BookingService.ts
-─────────────────────────────────
-Purpose          Booking business logic
-Responsibilities Reserve seats · Calculate total · Call payment
-Exports          createBooking() · cancelBooking()
-Dependencies     SeatRepository · PaymentService
-Imported by      BookingController · BookingWorker
-Layer            application · Domain: booking
-Summary          Handles every booking operation.
-```
-
-### Example: execution chain
-
-```text
-main.tsx → App → Router → BookingPage
-        → BookingService → BookingController
-        → BookingRepository → PostgreSQL
+Bạn đang làm việc với codebase đã được NeuroGraph mô tả trong .ai-context/.
+Ưu tiên các file đó thay vì đọc cả repository.
+Bắt đầu bằng README_AI.md + overview.md + architecture.md.
+Đi theo node ID trong dependency_graph.json / neuron_map.json.
+Chỉ mở source thô khi viết patch cụ thể.
 ```
 
 ---
 
-## Interactive neural graph
+## Project nào được hỗ trợ?
 
-The TUI is the primary interface — **not** a wall of logs.
+Tự detect: React, Next.js, Vue, Angular, Node, Express, NestJS, Spring Boot, Python, Django, Flask, FastAPI, Go, Rust, C#, Laravel, …
 
-| Key | Action |
-|:---:|--------|
-| `← → ↑ ↓` | Move focus |
-| `Shift + arrows` | Pan the network |
-| `Enter` | Open side panel |
-| `Esc` | Back |
-| `Tab` | Collapse / expand |
-| `/` | Fuzzy search (file · class · API · module) |
-| `M` `F` `D` `B` | Module · Folder · Dependency · Business views |
-| `A` | AI assistant — architecture, risks, reading order |
-| `+` `-` | Zoom |
-| `Q` | Quit |
-
-```
-┌─ ◉ NeuroGraph  mini-app · 4 files · 2 modules · 81% tokens saved ─┐
-│ view:neural  zoom:1.00                                               │
-│                                                                      │
-│          ★ mini-app                                                  │
-│         ╱    │    ╲                                                  │
-│     ■ services  ■ controllers  ■ repositories                        │
-│         │           │                │                               │
-│    ◆ Booking   ▲ BookingCtrl    ▣ SeatRepo                           │
-│                                                                      │
-├──────────────────────────────────┬───────────────────────────────────┤
-│                                  │ BookingService.ts                 │
-│                                  │ Purpose  Booking business logic   │
-│                                  │ Exports  createBooking() …        │
-└──────────────────────────────────┴───────────────────────────────────┘
-```
+Parser sâu nhất: **TypeScript / JavaScript** (Babel AST).  
+Ngôn ngữ khác: parser cấu trúc (có thể mở rộng bằng plugin).
 
 ---
 
-## How it works
+## Plugin
 
-```mermaid
-flowchart LR
-  A[Detect stack] --> B[Scan sources]
-  B --> C[Parse AST]
-  C --> D[Analyze + Summarize]
-  D --> E[Business modules]
-  E --> F[Build graphs]
-  F --> G[".ai-context/"]
-  G --> H[Neural TUI]
-```
-
-| Stage | What happens |
-|-------|----------------|
-| **Detect** | Reads `package.json`, `go.mod`, `pom.xml`, `artisan`, … |
-| **Scan** | Ignores `node_modules`, `.git`, `dist`, `vendor`, `target`, … |
-| **Parse** | Babel AST for TS/JS · structural parsers for Py/Go/Java/Rust/C#/PHP |
-| **Analyze** | Purpose · layer · domain · imports · who-imports-me |
-| **Modules** | Clusters Booking / Payment / Auth / Dashboard… |
-| **Graphs** | Dependency · execution · API · DB · business flow |
-| **Cache** | `.neurograph/cache.json` — only dirty files reparse |
-| **Export** | `markdown` `json` `yaml` `mermaid` `graphviz` `svg` |
-
-Clean Architecture under the hood:
-
-```
-domain → application → infrastructure → presentation (CLI + TUI)
-         ↑ plugins register parsers / detectors / analyzers
-```
-
----
-
-## Feed it to Cursor / Claude / GPT / Copilot
-
-Paste this into your system prompt or chat:
-
-```text
-You are working on a codebase described by NeuroGraph in .ai-context/.
-Prefer those files over the full repository.
-Start with README_AI.md + overview.md + architecture.md.
-Traverse node IDs via dependency_graph.json and semantic_graph.json.
-Only open raw source when writing a precise patch.
-```
-
----
-
-## Plugins
-
-Extend NeuroGraph without forking:
+Thả file vào `.neurograph/plugins/`:
 
 ```js
-// .neurograph/plugins/my-analyzer.mjs
 export default {
   id: "my-analyzer",
   name: "My Analyzer",
@@ -274,100 +159,51 @@ export default {
 };
 ```
 
-Hooks: `registerParser` · `registerDetector` · `registerAnalyzer`  
-See [`docs/PLUGINS.md`](docs/PLUGINS.md).
+Xem [docs/PLUGINS.md](docs/PLUGINS.md).
 
 ---
 
-## Programmatic API
+## API (programmatic)
 
 ```ts
 import { BuildKnowledgeGraphUseCase } from "neurograph";
 
 const { graph, contextFiles } = await new BuildKnowledgeGraphUseCase().execute({
   root: process.cwd(),
-  onProgress: (e) => console.log(e.phase, e.message),
 });
 
-console.log(graph.stats.tokenReductionPct + "% tokens saved");
+console.log(graph.stats.tokenReductionPct + "% token reduction");
 ```
 
 ---
 
-## CLI reference
-
-```text
-neurograph [path] [options]
-
-  -o, --output <dir>       Context output directory
-  -c, --concurrency <n>    Parallel workers
-  --no-cache               Full rescan
-  --no-ui                  Skip interactive TUI
-  --ui-only                Open TUI from cached graph
-  --plugins <dir>          Custom plugin directory
-  --export <format>        markdown|json|yaml|mermaid|graphviz|svg|png
-  --view <view>            neural|module|folder|dependency|business|api|database|execution
-
-  neurograph doctor [path]
-  neurograph export -f mermaid -o graph.mmd
-```
-
----
-
-## Development
+## Phát triển
 
 ```bash
-git clone https://github.com/neurograph-ai/neurograph.git
-cd neurograph
 npm install
 npm run build
 npm test
+npm run typecheck
 npm run dev -- ./test/fixtures/mini-app --no-ui
 ```
 
-| Script | Purpose |
-|--------|---------|
-| `npm run build` | Bundle CLI + library |
-| `npm test` | Vitest suite |
-| `npm run typecheck` | Strict TypeScript |
-| `npm run dev` | Run via `tsx` |
+Kiến trúc Clean Architecture: `domain` → `application` → `infrastructure` → `presentation`  
+Xem [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
-## Documentation
+## Tài liệu
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Clean Architecture map
-- [`docs/PLUGINS.md`](docs/PLUGINS.md) — write custom analyzers
-- [`docs/AI_CONTEXT.md`](docs/AI_CONTEXT.md) — how LLMs should read the pack
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — PR guidelines
-
----
-
-## Roadmap
-
-- [ ] Tree-sitter parsers for deeper multi-language AST
-- [ ] Live watch mode (rebuild graph on save)
-- [ ] VS Code / Cursor extension that embeds the neural view
-- [ ] Optional LLM-refined summaries (local or API)
-- [ ] Native PNG export via sharp
-
-PRs welcome — especially language plugins and real-world fixture repos.
+| Doc | Nội dung |
+|-----|----------|
+| [docs/IDE_INTEGRATION.md](docs/IDE_INTEGRATION.md) | Cursor / VS Code |
+| [docs/AI_CONTEXT.md](docs/AI_CONTEXT.md) | Cách LLM đọc pack |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Kiến trúc tool |
+| [docs/PLUGINS.md](docs/PLUGINS.md) | Viết plugin |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Đóng góp |
 
 ---
 
-<div align="center">
+## License
 
-### Stop pasting your entire repo into the model.
-
-### Give it a brain.
-
-```bash
-npx neurograph
-```
-
-**MIT License** · Built for developers who ship with AI
-
-⭐ Star the repo if NeuroGraph saves you tokens — or your sanity.
-
-</div>
-# AI-Neuron-Memory
+MIT — xem [LICENSE](LICENSE).
