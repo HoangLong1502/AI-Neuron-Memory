@@ -1,0 +1,34 @@
+---
+description: Prefer NeuroGraph .ai-context pack over scanning the full repo
+alwaysApply: true
+---
+
+# NeuroGraph AI Context
+
+This project has a NeuroGraph context pack in `.ai-context/`.
+
+## When answering architecture / “where is X” / change-impact questions
+
+1. Read `.ai-context/README_AI.md` and `.ai-context/overview.md` first.
+2. Then use (only as needed):
+   - `architecture.md` — layers & entry points
+   - `business_modules.md` — domain modules
+   - `neuron_map.json` / `dependency_graph.json` — file ↔ file links
+   - `file_summary.json` / `symbol_index.json` — per-file / symbol semantics
+   - `api_graph.json` / `database_graph.json` / `execution_graph.json`
+3. Traverse by **node IDs and edges**. Do not paste or request the entire source tree.
+4. Open raw source **only** when writing a concrete patch or when summaries conflict with observed behavior.
+
+## Token discipline
+
+Prefer the context pack (see `token_map.json` / overview stats). Avoid loading unrelated folders (`node_modules`, `dist`, etc.).
+
+## Refreshing the pack
+
+If context looks stale, ask the user to run:
+
+```bash
+npx neurograph --no-ui
+```
+
+Or open the live 3D map: `npx neurograph map`
