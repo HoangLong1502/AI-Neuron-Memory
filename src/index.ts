@@ -25,5 +25,19 @@ export { MultiFormatExporter } from "./infrastructure/export/exporter.js";
 export { FuzzySearchIndex, LocalAiAssistant } from "./infrastructure/search/search.js";
 export { PluginEngine } from "./infrastructure/plugins/engine.js";
 export { FileCacheManager } from "./infrastructure/cache/cache.js";
+export {
+  buildNeuronMap,
+  neuronMapToMarkdown,
+} from "./infrastructure/neuron/build-neuron-map.js";
+export type {
+  NeuronMap,
+  NeuronNode,
+  Synapse,
+} from "./infrastructure/neuron/build-neuron-map.js";
+export {
+  renderNeuron3DHtml,
+  toForceGraph3D,
+} from "./infrastructure/neuron/render-3d.js";
+export { RealtimeProjectWatcher } from "./infrastructure/neuron/realtime-watcher.js";
 
 export { CONTEXT_OUTPUT_DIR, CACHE_DIR, GRAPH_VERSION } from "./shared/constants.js";
