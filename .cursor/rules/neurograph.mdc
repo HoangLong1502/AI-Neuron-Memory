@@ -25,10 +25,14 @@ Prefer the context pack (see `token_map.json` / overview stats). Avoid loading u
 
 ## Refreshing the pack
 
-If context looks stale, ask the user to run:
+If context looks stale, ask the user to run (after `npm link` from the NeuroGraph source repo):
 
 ```bash
-npx neurograph --no-ui
+neurograph --no-ui
 ```
 
-Or open the live 3D map: `npx neurograph map`
+Or: `node <path-to-neurograph>/bin/neurograph.js --no-ui`
+
+Open the live 3D map: `neurograph map`
+
+> Do not suggest `npx neurograph` until the package is published to npm.
