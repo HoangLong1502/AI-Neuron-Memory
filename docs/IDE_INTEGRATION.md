@@ -4,12 +4,17 @@ NeuroGraph does **not** replace the editor. It generates a compact brain (`.ai-c
 
 ## One-time setup (any project)
 
+**Một lệnh** (không cần clone thủ công):
+
 ```bash
-cd your-project
-npx neurograph --no-ui
+npx --yes github:HoangLong1502/AI-Neuron-Memory -- --no-ui
 ```
 
-This writes `.ai-context/` (and `.neurograph/` cache).
+Hoặc sau khi `npm publish`:
+
+```bash
+npx neurograph --no-ui
+```
 
 ---
 

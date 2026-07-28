@@ -13,9 +13,13 @@
     "code-intelligence",
     "semantic-graph"
   ],
-  "homepage": "https://github.com/neurograph-ai/neurograph",
+  "homepage": "https://github.com/HoangLong1502/AI-Neuron-Memory",
   "bugs": {
-    "url": "https://github.com/neurograph-ai/neurograph/issues"
+    "url": "https://github.com/HoangLong1502/AI-Neuron-Memory/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HoangLong1502/AI-Neuron-Memory.git"
   },
   "license": "MIT",
   "author": "NeuroGraph Contributors",
@@ -40,6 +44,7 @@
   ],
   "scripts": {
     "build": "tsup",
+    "prepare": "npm run build",
     "dev": "tsx src/presentation/cli/main.ts",
     "start": "node bin/neurograph.js",
     "typecheck": "tsc --noEmit",

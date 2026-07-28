@@ -1,121 +1,146 @@
+<div align="center">
+
+```
+ ███╗   ██╗███████╗██╗   ██╗██████╗  ██████╗  ██████╗ ██████╗  █████╗ ██████╗ ██╗  ██╗
+ ████╗  ██║██╔════╝██║   ██║██╔══██╗██╔═══██╗██╔════╝ ██╔══██╗██╔══██╗██╔══██╗██║  ██║
+ ██╔██╗ ██║█████╗  ██║   ██║██████╔╝██║   ██║██║  ███╗██████╔╝███████║██████╔╝███████║
+ ██║╚██╗██║██╔══╝  ██║   ██║██╔══██╗██║   ██║██║   ██║██╔══██╗██╔══██║██╔═══╝ ██╔══██║
+ ██║ ╚████║███████╗╚██████╔╝██║  ██║╚██████╔╝╚██████╔╝██║  ██║██║  ██║██║     ██║  ██║
+ ╚═╝  ╚═══╝╚══════╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝
+```
+
 # NeuroGraph
 
-**AI Context Generator** — biến cả repo thành knowledge graph gọn để LLM / Cursor / Copilot hiểu kiến trúc **mà không cần đọc hết source**.
+### Biến cả codebase thành bộ não cho AI
+
+**Không đọc hết source. Vẫn hiểu kiến trúc.**  
+Context pack siêu gọn + bản đồ neuron **3D** realtime.
+
+[![MIT](https://img.shields.io/badge/license-MIT-2dd4bf?style=for-the-badge)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D18-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![GitHub](https://img.shields.io/badge/GitHub-AI--Neuron--Memory-181717?style=for-the-badge&logo=github)](https://github.com/HoangLong1502/AI-Neuron-Memory)
+
+<br/>
+
+### ⚡ Một lệnh. Xong.
 
 ```bash
-npx neurograph
+npx --yes github:HoangLong1502/AI-Neuron-Memory
 ```
 
-Sau khi chạy:
+Tự clone · tự install · tự build · tự scan · tự mở map 3D.  
+Bạn chỉ việc chạy trong project của mình.
 
-1. Sinh thư mục **`.ai-context/`** (context cho AI)
-2. Mở **bản đồ neuron 3D** trên trình duyệt (file ↔ file, nền đen / node xanh ngọc)
-
-> Không phải file explorer. Là bản đồ ngữ nghĩa của phần mềm.
+</div>
 
 ---
 
-## Vấn đề & giải pháp
+## Đây không phải file explorer
 
-| Cách cũ | Với NeuroGraph |
-|--------|----------------|
-| Paste cả repo vào ChatGPT | Chỉ load `.ai-context/` |
-| Model đoán kiến trúc | Đọc graph dependency / API / module |
-| Tốn context window | Giảm token đáng kể (thường 80%+) |
+Đây là **AI Context Generator**.
+
+NeuroGraph quét project → dựng knowledge graph ngữ nghĩa → ghi `.ai-context/` để Cursor / Copilot / Claude / GPT hiểu hệ thống với **ít token hơn rất nhiều**.
+
+```
+                    ✦  NEURAL FIELD  ✦
+              ●─────────●─────────●
+           ╱  │      ╱  │      ╱  │  ╲
+        pages svc  hooks  api  repo  db
+           ●────●────●────●────●────●
+                ╲         │        ╱
+                 Booking → Payment → Ticket
+```
+
+| Trước NeuroGraph | Sau NeuroGraph |
+|:-----------------|:---------------|
+| Paste cả repo vào chat | Load `.ai-context/` |
+| Model đoán mò | Model đi theo graph |
+| Context cháy tiền | Giảm **~80%+** token |
+| “File nào liên quan?” | Neuron map: **A imports B** |
 
 ---
 
-## Cài đặt & chạy nhanh
+## 🚀 Bắt đầu trong 10 giây
 
-**Yêu cầu:** Node.js ≥ 18
+Vào **bất kỳ** project (React, Nest, Django, Go, …):
 
 ```bash
-# Trong bất kỳ project nào
-npx neurograph
-
-# Chỉ sinh context, không mở UI
-npx neurograph --no-ui
-
-# Chỉ mở map 3D (dùng graph đã có)
-npx neurograph map
-
-# Kiểm tra detect stack
-npx neurograph doctor
+npx --yes github:HoangLong1502/AI-Neuron-Memory
 ```
 
-Hoặc clone repo này:
+| Muốn làm gì | Lệnh |
+|-------------|------|
+| Full (context + map 3D) | `npx --yes github:HoangLong1502/AI-Neuron-Memory` |
+| Chỉ sinh context | `npx --yes github:HoangLong1502/AI-Neuron-Memory -- --no-ui` |
+| Chỉ mở map 3D | `npx --yes github:HoangLong1502/AI-Neuron-Memory -- map` |
+| Detect stack | `npx --yes github:HoangLong1502/AI-Neuron-Memory -- doctor` |
+
+Branch cụ thể (nếu chưa merge `main`):
 
 ```bash
-git clone https://github.com/neurograph-ai/neurograph.git
-cd neurograph
-npm install
-npm run build
-node bin/neurograph.js .
+npx --yes github:HoangLong1502/AI-Neuron-Memory#Fix-Run-NPX
+```
+
+> 💡 Sau này publish npm → mọi người chỉ cần `npx neurograph`.
+
+---
+
+## 🧠 Map 3D — nhìn codebase như mạng neuron
+
+Mở trình duyệt tại **http://127.0.0.1:4848/**
+
+- Nền đen · node xanh ngọc **siêu nhỏ** · dây cyan = import/call thật
+- Node **tĩnh** sau layout (không nhảy loạn)
+- **Scroll** = zoom · **Kéo** = xoay · **Click** = focus file
+- Realtime: sửa code → graph cập nhật
+
+Mỗi cạnh có ý nghĩa, ví dụ:
+
+```text
+BookingController.ts  ──imports──►  BookingService.ts
+  { createBooking } — controller → business logic
 ```
 
 ---
 
-## Lệnh thường dùng
+## 📦 Output vàng: `.ai-context/`
 
-| Lệnh | Ý nghĩa |
-|------|---------|
-| `neurograph` | Scan → ghi `.ai-context/` → mở map 3D |
-| `neurograph --no-ui` | Chỉ ghi context pack |
-| `neurograph map` | Mở neuron map 3D (realtime watch mặc định) |
-| `neurograph map --no-watch` | Map tĩnh, không watch file |
-| `neurograph doctor` | Detect loại project |
-| `neurograph export -f mermaid` | Export graph |
+Đưa folder này cho AI — **đừng** dump cả `src/`.
 
-**Map 3D**
+| Artifact | Vai trò |
+|----------|---------|
+| `README_AI.md` | Luật chơi cho LLM |
+| `overview.md` | Identity + budget token |
+| `architecture.md` | Layer & entry points |
+| `business_modules.md` | Booking · Auth · Payment… |
+| `neuron_map.json` | Não file ↔ file |
+| `file_summary.json` | Purpose / deps / exports |
+| `dependency_graph.json` | imports · calls · uses |
+| `api_graph.json` | HTTP surface |
+| `database_graph.json` | Entities |
+| `execution_graph.json` | Runtime chains |
+| `semantic_graph.json` | Full compact graph |
+| `symbol_index.json` | Functions · classes · hooks |
+| `token_map.json` | Cross-ref, zero spam |
 
-- Node = file (nhỏ, xanh ngọc, **tĩnh** sau khi layout)
-- Dây = quan hệ thật (`A imports B`, …)
-- Scroll = zoom · Kéo = xoay · Click node = focus
-- Mặc định: http://127.0.0.1:4848/
-
----
-
-## Output: `.ai-context/`
-
-| File | Dùng để |
-|------|---------|
-| `README_AI.md` | Hướng dẫn cho LLM — đọc trước |
-| `overview.md` | Tổng quan + ước lượng token |
-| `architecture.md` | Layer, entry points |
-| `business_modules.md` | Module nghiệp vụ |
-| `file_summary.json` | Mục đích / deps từng file |
-| `neuron_map.json` | Node + synapse file ↔ file |
-| `neuron_map_3d.html` | Bản đồ 3D (backup) |
-| `dependency_graph.json` | imports / calls |
-| `api_graph.json` | HTTP endpoints |
-| `database_graph.json` | Entity / quan hệ |
-| `execution_graph.json` | Chuỗi runtime |
-| `semantic_graph.json` | Graph đầy đủ gọn |
-| `symbol_index.json` | Class / function / hook |
-| `token_map.json` | Ước token + cross-ref |
-
-Cache incremental: `.neurograph/cache.json`
+Cache incremental: `.neurograph/` — lần sau chỉ rescan file đổi.
 
 ---
 
-## Dùng với Cursor / VS Code
+## 🎯 Cursor · VS Code · Copilot
 
-### Cursor
+1. Chạy 1 lệnh `npx` ở trên  
+2. Copy `.cursor/rules/neurograph.mdc` vào project (Cursor)  
+3. Trong chat gắn:
 
-1. Chạy `npx neurograph --no-ui` trong project.
-2. Rule mẫu: `.cursor/rules/neurograph.mdc` (repo này đã có) — Agent ưu tiên `.ai-context/`.
-3. Trong chat, gắn `@.ai-context/README_AI.md`, `@overview.md`, `@neuron_map.json` khi cần.
+```text
+@.ai-context/README_AI.md
+@.ai-context/overview.md
+@.ai-context/neuron_map.json
+```
 
-### VS Code (+ Copilot)
-
-- **Terminal → Run Task → NeuroGraph: Generate AI Context**
-- Kéo file trong `.ai-context/` vào Copilot Chat
-
-Chi tiết: [docs/IDE_INTEGRATION.md](docs/IDE_INTEGRATION.md)
-
----
-
-## Prompt gợi ý cho AI
+### Prompt copy-paste
 
 ```text
 Bạn đang làm việc với codebase đã được NeuroGraph mô tả trong .ai-context/.
@@ -125,20 +150,24 @@ Bắt đầu bằng README_AI.md + overview.md + architecture.md.
 Chỉ mở source thô khi viết patch cụ thể.
 ```
 
----
-
-## Project nào được hỗ trợ?
-
-Tự detect: React, Next.js, Vue, Angular, Node, Express, NestJS, Spring Boot, Python, Django, Flask, FastAPI, Go, Rust, C#, Laravel, …
-
-Parser sâu nhất: **TypeScript / JavaScript** (Babel AST).  
-Ngôn ngữ khác: parser cấu trúc (có thể mở rộng bằng plugin).
+Chi tiết: [`docs/IDE_INTEGRATION.md`](docs/IDE_INTEGRATION.md)
 
 ---
 
-## Plugin
+## 🧩 Stack tự detect
 
-Thả file vào `.neurograph/plugins/`:
+`React` `Next.js` `Vue` `Angular` `Node` `Express` `NestJS`  
+`Spring Boot` `Python` `Django` `Flask` `FastAPI`  
+`Go` `Rust` `C#` `Laravel` …
+
+- **TS/JS** → Babel AST  
+- Ngôn ngữ khác → parser cấu trúc + **plugin system**
+
+---
+
+## 🔌 Plugin 30 giây
+
+`.neurograph/plugins/my.mjs`:
 
 ```js
 export default {
@@ -148,62 +177,54 @@ export default {
   register(api) {
     api.registerAnalyzer({
       id: "tag-legacy",
-      afterAnalyze(analysis) {
-        if (analysis.relativePath.includes("legacy")) {
-          analysis.responsibilities.push("Legacy — prefer not to extend");
+      afterAnalyze(a) {
+        if (a.relativePath.includes("legacy")) {
+          a.responsibilities.push("Legacy — đừng mở rộng");
         }
-        return analysis;
+        return a;
       },
     });
   },
 };
 ```
 
-Xem [docs/PLUGINS.md](docs/PLUGINS.md).
+→ [`docs/PLUGINS.md`](docs/PLUGINS.md)
 
 ---
 
-## API (programmatic)
-
-```ts
-import { BuildKnowledgeGraphUseCase } from "neurograph";
-
-const { graph, contextFiles } = await new BuildKnowledgeGraphUseCase().execute({
-  root: process.cwd(),
-});
-
-console.log(graph.stats.tokenReductionPct + "% token reduction");
-```
-
----
-
-## Phát triển
+## 🛠️ Dev local
 
 ```bash
-npm install
-npm run build
+git clone https://github.com/HoangLong1502/AI-Neuron-Memory.git
+cd AI-Neuron-Memory
+npm install && npm run build
 npm test
-npm run typecheck
-npm run dev -- ./test/fixtures/mini-app --no-ui
+node bin/neurograph.js .
 ```
 
-Kiến trúc Clean Architecture: `domain` → `application` → `infrastructure` → `presentation`  
-Xem [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Clean Architecture: `domain` → `application` → `infrastructure` → `presentation`
+
+| Doc | |
+|------|--|
+| [Architecture](docs/ARCHITECTURE.md) | Bản đồ nội bộ |
+| [AI Context](docs/AI_CONTEXT.md) | Cách LLM đọc pack |
+| [IDE](docs/IDE_INTEGRATION.md) | Cursor / VS Code |
+| [Contributing](CONTRIBUTING.md) | PR welcome |
 
 ---
 
-## Tài liệu
+<div align="center">
 
-| Doc | Nội dung |
-|-----|----------|
-| [docs/IDE_INTEGRATION.md](docs/IDE_INTEGRATION.md) | Cursor / VS Code |
-| [docs/AI_CONTEXT.md](docs/AI_CONTEXT.md) | Cách LLM đọc pack |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Kiến trúc tool |
-| [docs/PLUGINS.md](docs/PLUGINS.md) | Viết plugin |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Đóng góp |
+### Đừng dump cả repo vào model.
 
----
+### Đưa cho nó một bộ não.
 
-## License
+```bash
+npx --yes github:HoangLong1502/AI-Neuron-Memory
+```
 
-MIT — xem [LICENSE](LICENSE).
+**MIT** · Built for developers who ship with AI
+
+⭐ Star repo nếu NeuroGraph cứu context window của bạn.
+
+</div>
