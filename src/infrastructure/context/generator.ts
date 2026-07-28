@@ -3,6 +3,11 @@ import path from "node:path";
 import type { ContextGenerator } from "../../domain/ports/index.js";
 import type { KnowledgeGraph } from "../../domain/entities/index.js";
 import { CONTEXT_OUTPUT_DIR } from "../../shared/constants.js";
+import {
+  buildNeuronMap,
+  neuronMapToMarkdown,
+} from "../neuron/build-neuron-map.js";
+import { renderNeuron3DHtml, toForceGraph3D } from "../neuron/render-3d.js";
 
 /**
  * Generates compact, non-duplicative AI context artifacts under `.ai-context/`.
@@ -12,6 +17,7 @@ export class AiContextGenerator implements ContextGenerator {
   async generate(graph: KnowledgeGraph, outputDir?: string): Promise<string[]> {
     const dir = outputDir ?? path.join(graph.project.root, CONTEXT_OUTPUT_DIR);
     await fs.mkdir(dir, { recursive: true });
+    const neuron = buildNeuronMap(graph);
 
     const files: Array<[string, string]> = [
       ["overview.md", renderOverview(graph)],
@@ -27,6 +33,10 @@ export class AiContextGenerator implements ContextGenerator {
       ["semantic_graph.json", JSON.stringify(compactSemantic(graph), null, 2)],
       ["symbol_index.json", JSON.stringify(compactSymbols(graph), null, 2)],
       ["token_map.json", JSON.stringify(graph.tokenMap, null, 2)],
+      ["neuron_map.json", JSON.stringify(neuron, null, 2)],
+      ["neuron_map.md", neuronMapToMarkdown(neuron)],
+      ["neuron_map_3d.html", renderNeuron3DHtml(neuron)],
+      ["neuron_graph_3d.json", JSON.stringify(toForceGraph3D(neuron), null, 2)],
       ["README_AI.md", renderReadmeAi(graph)],
     ];
 
